@@ -114,3 +114,11 @@
 .brand{white-space:nowrap}
 @media (max-width:767px){.brand__sub{display:none}}
 .site-header .container{gap:var(--sp-2)}
+
+/* Row-header table: the system's .table th carries a column-header tint + nowrap,
+   which breaks a two-column hours table. Neutralise for scope="row" only. */
+.table th[scope="row"] {
+  background: none;
+  color: var(--ink-900);
+  white-space: normal;
+}
