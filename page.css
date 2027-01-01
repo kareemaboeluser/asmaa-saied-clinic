@@ -1,0 +1,116 @@
+/* ============================================================================
+   page.css — أ.د. أسماء سعيد (clinic)
+   System: https://kareemaboeluser.github.io/design-system/system/system.css
+   This file = client theme (accent slots + paper/ink) + page patterns only.
+   Same components as the El Hamd page, deliberately different composition:
+   centred hero, credential list, two price tables, hours table, CTA band.
+   ============================================================================ */
+
+:root{
+  --paper:      #fbfaf6;
+  --surface-50: #f2efe7;
+  --surface-100:#e9e5da;
+  --ink-900:    #14231f;
+  --ink-700:    #1f3530;
+  --ink-600:    #3d544d;
+  --line-200:   #d8d2c4;
+  --line-100:   #e7e2d6;
+  --bg:         var(--paper);
+  --accent:      #a8802f;
+  --accent-hover:#8a6622;
+  --accent-soft: #f1e6cd;
+  --on-accent:   #fffdf7;
+}
+
+/* demo strip */
+.topbar{background:var(--ink-900);color:var(--paper);font-size:var(--fs-micro);line-height:1.5;
+  text-align:center;padding:var(--sp-2) var(--sp-4)}
+
+/* header extras */
+.brand__sub{font-size:var(--fs-micro);font-weight:var(--fw-normal);color:var(--text-muted)}
+.hd__tel{display:none}
+@media (min-width:1024px){.hd__tel{display:inline-flex}}
+@media (min-width:768px){.hd__order{display:none}}
+
+/* drawer links */
+.drawer__nav{display:flex;flex-direction:column;gap:var(--sp-1)}
+.drawer__nav a{padding-block:var(--sp-3);border-block-end:1px solid var(--border);
+  font-size:var(--fs-3);text-decoration:none;color:var(--ink-900)}
+
+/* CTA variant: accent-filled */
+.btn-cta{--btn-bg:var(--accent);--btn-fg:var(--on-accent)}
+.btn-cta:hover{--btn-bg:var(--accent-hover);--btn-fg:#fff}
+
+/* 1. centred hero (different shape from page 1's split) */
+.hero--clinic{padding-block:calc(var(--section-y) * .8) var(--section-y)}
+.hero__in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-4)}
+.hero--clinic .t-display{margin:0;letter-spacing:var(--ls-ar)}
+.hero__lede{max-inline-size:52ch;margin:0}
+.hero__actions{justify-content:center}
+
+/* credential list: three facts, hairline separated, no cards */
+.creds{display:grid;gap:0;inline-size:100%;max-inline-size:60rem;margin:var(--sp-6) 0 0;
+  border-block-start:1px solid var(--border)}
+.creds > div{padding-block:var(--sp-4);border-block-end:1px solid var(--border);text-align:start}
+.creds dt{font-size:var(--fs-1);font-weight:var(--fw-semi);color:var(--ink-700)}
+.creds dd{margin:var(--sp-1) 0 0;font-size:var(--fs-1);line-height:1.5;color:var(--text-muted)}
+@media (min-width:768px){
+  .creds{grid-template-columns:repeat(3,1fr);border-block-end:1px solid var(--border)}
+  .creds > div{padding-inline:var(--sp-5);border-block-end:0;border-inline-start:1px solid var(--border)}
+  .creds > div:first-child{border-inline-start:0;padding-inline-start:0}
+}
+
+/* 2. full-bleed image band with a single line of text */
+.band{position:relative;min-block-size:300px;display:grid;place-items:center;overflow:clip;background:#0e1f1b;isolation:isolate}
+.band img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,22,.35),rgba(10,26,22,.72))}
+.band__t{position:relative;z-index:1;text-align:center;color:#fff;display:grid;gap:var(--sp-2);padding:var(--sp-6) var(--sp-4)}
+.band--clinic .t-eyebrow{color:rgba(255,255,255,.72)}
+.band__line{font-size:var(--fs-4);font-weight:var(--fw-medium);line-height:1.5}
+
+/* 3. service list: number + name + one line, no cards, hairlines only */
+.svc{gap:0;border-block-start:1px solid var(--border)}
+.svc__i{display:flex;gap:var(--sp-4);padding-block:var(--sp-5);
+  border-block-end:1px solid var(--border);align-items:flex-start}
+.svc__n{font-size:var(--fs-1);color:var(--accent);font-weight:var(--fw-semi);padding-block-start:3px}
+.svc__i h3{margin-block-end:var(--sp-1)}
+@media (min-width:768px){
+  .svc{grid-template-columns:1fr 1fr;column-gap:var(--sp-7)}
+  .svc__i:nth-child(odd){padding-inline-end:var(--sp-5)}
+}
+
+/* 4. price tables side by side */
+.pricegrid{display:grid;gap:var(--sp-5)}
+@media (min-width:900px){.pricegrid{grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start}}
+.table caption{font-weight:var(--fw-semi);color:var(--ink-700)}
+
+/* 5. hours + clinic sign */
+.split--clinic{align-items:start}
+.clinicfig img{border-radius:var(--r-lg);inline-size:100%;object-fit:cover;max-block-size:420px}
+.clinicfig figcaption{font-size:var(--fs-micro);color:var(--text-muted)}
+
+/* 6. CTA band (system component) */
+.cta-band .t-small{color:rgba(255,255,255,.78)}
+.cta-band .btn-secondary{--btn-fg:var(--paper);--btn-border:rgba(255,255,255,.4)}
+
+/* 7. footer */
+.ft__logo{font-size:var(--fs-5);font-weight:var(--fw-bold);color:var(--ink-900);margin-block-end:var(--sp-2)}
+.ft__note{margin-block-start:var(--sp-6);padding-block-start:var(--sp-4);
+  border-block-start:1px solid var(--border);max-inline-size:70ch}
+
+/* 8. sticky mobile action bar */
+.orderbar{
+  position:fixed;inset-inline:0;inset-block-end:0;z-index:calc(var(--z-header) - 1);
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(12px);
+  border-block-start:1px solid var(--border);
+  transform:translateY(110%);transition:transform var(--dur-4) var(--ease-out);
+}
+.orderbar.is-visible{transform:none}
+.orderbar .btn{flex:1}
+@media (min-width:1024px){.orderbar{display:none}}
+
+/* header: keep the brand on one line at 390 */
+.brand{white-space:nowrap}
+@media (max-width:767px){.brand__sub{display:none}}
+.site-header .container{gap:var(--sp-2)}
